@@ -1,0 +1,28 @@
+{
+  "name": "logo-get",
+  "version": "1.0.0",
+  "description": "Fetch verified company logos in parallel via tiered web search and LLM visual verification. No API keys required.",
+  "type": "claude-code-skill",
+  "entry": "SKILL.md",
+  "invocation": "/logo-get <company1>, <company2>, ... [--out <path>]",
+  "host": "claude-code",
+  "tools_required": ["WebSearch", "WebFetch", "Bash", "Read", "Agent", "AskUserQuestion"],
+  "parallelism": {
+    "model": "fan-out",
+    "max_concurrent_subagents": 8
+  },
+  "outputs": {
+    "type": "files",
+    "format": "png|svg|jpg|webp",
+    "default_directory": "./logos/"
+  },
+  "verification": {
+    "method": "llm-visual",
+    "checks": ["identity", "currency", "color-fidelity", "variant-preference"],
+    "modes": ["strict", "soft"]
+  },
+  "keywords": ["logo", "brand", "company", "fetch", "download", "image", "verification", "wordmark", "agent", "skill"],
+  "license": "MIT",
+  "repository": "https://github.com/vignesh-sabhahit/logo-get",
+  "author": "vignesh-sabhahit"
+}
